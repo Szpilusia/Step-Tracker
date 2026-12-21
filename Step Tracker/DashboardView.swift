@@ -16,6 +16,7 @@ enum HealthMetricContext: CaseIterable, Identifiable {
 
 struct DashboardView: View {
 
+    @Environment(HealthKitManager.self) private var hkManager
     @AppStorage("hasSeenPermissionPriming") private var hasSeenPermissionPriming = false
     @State private var isShowingPermissionPrimingSheet = false
     @State private var selectedStat: HealthMetricContext = .steps
@@ -31,7 +32,7 @@ struct DashboardView: View {
                         }
                     }
                     .pickerStyle(.segmented)
-                    
+
                     VStack {
                         NavigationLink(value: selectedStat) {
                             HStack {
@@ -39,38 +40,38 @@ struct DashboardView: View {
                                     Label("Steps", systemImage: "figure.walk")
                                         .font(.title3.bold())
                                         .foregroundStyle(.pink)
-                                    
+
                                     Text("Avg: 10K Steps")
                                         .font(.caption)
                                 }
-                                
+
                                 Spacer()
-                                
+
                                 Image(systemName: "chevron.right")
                             }
                         }
                         .foregroundStyle(.secondary)
                         .padding(.bottom, 12)
-                        
+
                         RoundedRectangle(cornerRadius: 12)
                             .foregroundStyle(.secondary)
                             .frame(height: 150)
                     }
                     .padding()
                     .background(RoundedRectangle(cornerRadius: 12).fill(Color(.secondarySystemBackground)))
-                    
+
                     VStack(alignment: .leading) {
-                        VStack(alignment: .leading) {
-                            Label("Averages", systemImage: "calendar")
-                                .font(.title3.bold())
-                                .foregroundStyle(.pink)
-                            
-                            Text("Last 28 Days")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
+                            VStack(alignment: .leading) {
+                                Label("Averages", systemImage: "calendar")
+                                    .font(.title3.bold())
+                                    .foregroundStyle(.pink)
+
+                                Text("Last 28 Days")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
                         .padding(.bottom, 12)
-                        
+
                         RoundedRectangle(cornerRadius: 12)
                             .foregroundStyle(.secondary)
                             .frame(height: 240)
@@ -80,7 +81,8 @@ struct DashboardView: View {
                 }
             }
             .padding()
-            .onAppear{
+            .task {
+                await hkManager.addSimulatorData()
                 isShowingPermissionPrimingSheet = !hasSeenPermissionPriming
             }
             .navigationTitle("Dashboard")
@@ -88,7 +90,7 @@ struct DashboardView: View {
                 HealthDataListView(metric: metric)
             }
             .sheet(isPresented: $isShowingPermissionPrimingSheet, onDismiss: {
-                //fetch health Data:
+                // fetch health data
             }, content: {
                 HealthKitPermissionPrimingView(hasSeen: $hasSeenPermissionPriming)
             })
