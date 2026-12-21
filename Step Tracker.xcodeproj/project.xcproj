@@ -12,6 +12,7 @@
   },
   "files": [
     { "kind": "folder", "path": "Step Tracker", "target-membership": [ "Step Tracker" ] },
+    { "path": "Icon - Apple Health.png", "target-membership": [ "Step Tracker/resources" ] },
     {
       "kind": "group",
       "name": "Products",
