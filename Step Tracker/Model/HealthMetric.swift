@@ -8,7 +8,7 @@
 import Foundation
 import Algorithms
 
-struct healthMetric: Identifable{
+struct HealthMetric: Identifiable {
     let id = UUID()
     let date: Date
     let value: Double

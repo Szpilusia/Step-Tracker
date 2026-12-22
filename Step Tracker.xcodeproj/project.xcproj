@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/apple/swift-algorithms.git",
+      "version": {
+        "up-to-next-major-version": "1.2.1",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "Step Tracker", "target-membership": [ "Step Tracker" ] },
     {
@@ -30,6 +39,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "swift-algorithms",
+          "product-name": "Algorithms",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
